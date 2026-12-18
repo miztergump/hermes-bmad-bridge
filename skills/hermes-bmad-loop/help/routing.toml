@@ -1,0 +1,25 @@
+[module]
+role = "Connect BMad planning and execution with Hermes planning, intervention, and skill learning."
+not_for = "Normal BMad implementation, trivial edits, secret capture, or automatic skill publication."
+rules = [
+  "Keep normal implementation, review, verification, and retries under BMad.",
+  "Use Hermes for planning conversations and blocked-work intervention.",
+  "Keep BMad run state and committed repository artifacts authoritative.",
+  "Use Hermes conversation for status, intervention, and human decisions.",
+  "Promote only a succeeded, rehearsed episode after explicit confirmation.",
+]
+
+[[routes]]
+kind = "entry"
+when = "A developer wants to create epics and stories through conversation"
+recommend = "hermes-bmad-loop"
+why = "Runs Hermes planning, commits approved artifacts, and lets BMad validate them."
+topic = "hermes-bmad-loop/overview"
+
+[[routes]]
+kind = "state"
+when = "A BMad run is blocked and needs a developer-visible intervention"
+recommend = "hermes-bmad-loop"
+why = "Creates a structured handoff, uses Hermes, and returns evidence to BMad."
+topic = "hermes-bmad-loop/overview"
+

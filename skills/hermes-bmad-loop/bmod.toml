@@ -1,0 +1,37 @@
+[bmod]
+code = "hermes-bmad-loop"
+version = "1.0.0"
+update_source = "github:mizte/hermes-bmad-bridge/skills/hermes-bmad-loop"
+required_skills = [
+  { skill = "bmad", version = "7.0.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+]
+recommended_skills = [
+  { skill = "bmad-build", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-code-review", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+]
+pre_install_message = ""
+post_install_message = '''
+Hermes BMad Bridge is ready. Run `hermes-bmad-loop plan` for conversational
+planning, or `hermes-bmad-loop intervene` for a blocked BMad run. Hermes
+handles developer interaction and skill learning; BMad keeps execution gates.
+'''
+
+[bmod.config_defaults]
+training_root = "{project-root}/.hermes-bmad-loop"
+handoff_root = "{project-root}/.hermes-bmad-loop"
+hermes_command = "hermes"
+capture_raw_transcript = false
+require_promotion_confirmation = true
+require_plan_confirmation = true
+require_intervention_confirmation = true
+
+[skill]
+scripts = ["scripts/capture.py", "scripts/handoff.py"]
+
+[skill.help]
+phase = "anytime"
+summary = "Connects BMad planning and execution with Hermes intervention."
+when = "Conversational planning, blocked-work intervention, or skill learning"
+not_when = "Normal BMad implementation or a trivial edit"
+writes = ".hermes-bmad-loop/"
+
